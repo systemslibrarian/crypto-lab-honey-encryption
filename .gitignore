@@ -2,5 +2,7 @@ node_modules/
 dist/
 test-results/
 playwright-report/
+__pycache__/
+*.pyc
 chat.md
 _MASTER-TEMPLATE.md
