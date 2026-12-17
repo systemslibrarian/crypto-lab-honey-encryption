@@ -1,115 +1,115 @@
 {
-  "recordedAt": "2026-12-17T01:41:56.311Z",
+  "recordedAt": "2026-12-17T01:47:36.098Z",
   "source": "src/challenge/known-plaintext-recovery.ts",
   "expectedMutationCount": 17,
   "baselinePassed": true,
-  "baselineArtifactSha256": "994db0511a12d0c3f38935434c92868d65ed83ee85b2e7ca5916768157d81819",
-  "sourceSha256": "54e605b3d6b110fc5a29f1aea87059107fee76758872eda1e6a217fed212c20c",
+  "baselineArtifactSha256": "c4dd3c59b6857ec3d1a1fb4c4ce6dc0730d9f52f5168631ef25fa48beb965346",
+  "sourceSha256": "2cb8b0e4960f022b1d3f42342f586cf7287f509e085453866cdedec259cd2f0c",
   "mutations": [
     {
       "name": "card width reduced",
       "owner": "pins one target decryption, a 32-password dictionary and an exact 16-byte decimal answer",
-      "mutantArtifactSha256": "ae316b9115e785e0619c2da156f8182fbfc39751afb93e9e8a1097854323bca2",
+      "mutantArtifactSha256": "4a3cac2b87d1ca0b48ea16876bb9db5b5ffa985c280c2041dbf86e63eb8b7001",
       "killed": true
     },
     {
       "name": "dictionary size reduced",
       "owner": "pins one target decryption, a 32-password dictionary and an exact 16-byte decimal answer",
-      "mutantArtifactSha256": "66c4eff151585877e358384308e775d17883258803b3227468462fcf7075949f",
+      "mutantArtifactSha256": "62e9b90d800613f9613e5a21231cbf4db6df434e8f59ae259450114a3b599609",
       "killed": true
     },
     {
       "name": "target budget widened",
       "owner": "pins one target decryption, a 32-password dictionary and an exact 16-byte decimal answer",
-      "mutantArtifactSha256": "0afecdf5bb5e7d2e1ba76fd9d0aa52c6843dbac0453c1bfb57c0dd9bd6403953",
+      "mutantArtifactSha256": "47ad5ad87c20b2f219e7d8094b39a690b83e990423139ca60970168e7586b592",
       "killed": true
     },
     {
       "name": "second info call accepted",
       "owner": "enforces strict info, dictionary, decrypt and result schemas",
-      "mutantArtifactSha256": "b1f3b7235a4faf173e66c6537f33efbe458cb29b2dc38aed26d5ea948878f080",
+      "mutantArtifactSha256": "755164b1187c6ab5bbf38479f01e1f734810cc28cc49dc2eb2ad5f7463a9bc45",
       "killed": true
     },
     {
       "name": "15-byte answer accepted",
       "owner": "enforces strict info, dictionary, decrypt and result schemas",
-      "mutantArtifactSha256": "1a46f51d3d79756e24018c22aab233d9c9d39b3d93d02a725b263311d0bc8d1a",
+      "mutantArtifactSha256": "95898b98bc14aade1bacb18e281ae07ece5c57aae03e2e28ba161f8e533e1a63",
       "killed": true
     },
     {
       "name": "non-decimal answer admitted",
       "owner": "enforces strict info, dictionary, decrypt and result schemas",
-      "mutantArtifactSha256": "c5b98ca9b14acd22a30234495a000b2ae38166dad157e3ddad2ba2f58d37be48",
+      "mutantArtifactSha256": "6f37242e7ebb64c3f5fdcd0cec95f25a8e627b086d0ee2bca89cf3427af2f9d4",
       "killed": true
     },
     {
       "name": "invalid Luhn answer admitted",
       "owner": "enforces strict info, dictionary, decrypt and result schemas",
-      "mutantArtifactSha256": "017ffe3600c8565d53a23bd9976369aae4c18b06148c35d8146f568ca707427b",
+      "mutantArtifactSha256": "af3fde51387589646a8b476e5116271f3fd3aa6d4d4fb8c23d1bd1e85fb1b818",
       "killed": true
     },
     {
       "name": "outside password admitted",
       "owner": "enforces strict info, dictionary, decrypt and result schemas",
-      "mutantArtifactSha256": "1642ffc6f35193bc9341dbdfd4967d7c70785e9204436c02cb5b722abeb01bfe",
+      "mutantArtifactSha256": "711e475d4886fa7d4ec1553fb4ae17dd3fcfb82f800a34a65d076315070c92d1",
       "killed": true
     },
     {
       "name": "target oracle decrypts known ciphertext",
       "owner": "accepts the known-plaintext selection and rejects a blind dictionary choice",
-      "mutantArtifactSha256": "a7e54840cd6a6d2a79a0cac606481d28fa901ac1ea90c14510d1948dd3f087c5",
+      "mutantArtifactSha256": "cdd1df851851f685612f8002d532fe6a0de24443b440ef474fd23fafd0c3b1f1",
       "killed": true
     },
     {
       "name": "exact card comparison inverted",
       "owner": "requires exact card equality, the known match and an independent target decryption",
-      "mutantArtifactSha256": "f501e2e75e9198488e159183579d604ce1c1f976dff345cad054407a75987c22",
+      "mutantArtifactSha256": "dac0f31645da01370106a595a2aa412e194b3ec9ddbaae628bb02bb6460144ff",
       "killed": true
     },
     {
       "name": "known-pair comparison inverted",
       "owner": "requires exact card equality, the known match and an independent target decryption",
-      "mutantArtifactSha256": "83908adb218afc832726ce4525626f1740d9fc40943e3755701bd4bafe785902",
+      "mutantArtifactSha256": "8a5480aecf7b4c4263d43599280a8a9b96f1f9f73c82368f995c12ff53798d6e",
       "killed": true
     },
     {
       "name": "target reproduction comparison inverted",
       "owner": "requires exact card equality, the known match and an independent target decryption",
-      "mutantArtifactSha256": "934e339838e6200586e6b474431831784817311de888a20efed5c8fc1144ba31",
+      "mutantArtifactSha256": "d4c3111d71feca572ec9aaa56c64e19d30a49c0e95be25e5803631bdf351a606",
       "killed": true
     },
     {
       "name": "exact-card condition removed from win",
       "owner": "requires exact card equality, the known match and an independent target decryption",
-      "mutantArtifactSha256": "2337ed0e45cc7038df08ceca83c3019704208326b96f35b69ebe985920255509",
+      "mutantArtifactSha256": "f28937649afc1395437fac3e40a471a0bf4d1191f53d467f89b5fc763b05972b",
       "killed": true
     },
     {
       "name": "known-pair condition removed from win",
       "owner": "requires exact card equality, the known match and an independent target decryption",
-      "mutantArtifactSha256": "49e07567c46c793536a2d897eb34552cd5f0cb686ff8a3805ae30554c89f88ce",
+      "mutantArtifactSha256": "a1fb5dfd628352f02f3f4be6921779c297178ba699da55e834d2aac1cd0c3c0b",
       "killed": true
     },
     {
       "name": "target reproduction condition removed from win",
       "owner": "requires exact card equality, the known match and an independent target decryption",
-      "mutantArtifactSha256": "f51709f7438ff0a7aa5bda795439a94d43eb44d675dd5b7f7b88091d67fbf220",
+      "mutantArtifactSha256": "d4141b1766aa207ef440f70326c690c6af68848fd6f8e29ef24095700fef9b79",
       "killed": true
     },
     {
       "name": "info-call condition removed from win",
       "owner": "requires exact card equality, the known match and an independent target decryption",
-      "mutantArtifactSha256": "1b2700aee9c51e92b2900e4097f10b585f46f23d4d2b1655f70f8a3e55259206",
+      "mutantArtifactSha256": "831dc4cf2a0d7fb64918f5d541bb51c6463cddc7b7782f65e0986b1a23c75346",
       "killed": true
     },
     {
       "name": "decrypt-call condition removed from win",
       "owner": "requires exact card equality, the known match and an independent target decryption",
-      "mutantArtifactSha256": "4a1b527f2ba3e6d38b5b2ebd1f5ee171abd73ffddafb5dcddd66467220ccf81b",
+      "mutantArtifactSha256": "06f743857426eea154dd1dfb1b8f739e9cae0a6fb69a1790c33beee00d522637",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "994db0511a12d0c3f38935434c92868d65ed83ee85b2e7ca5916768157d81819",
+  "restoredArtifactSha256": "c4dd3c59b6857ec3d1a1fb4c4ce6dc0730d9f52f5168631ef25fa48beb965346",
   "allKilled": true
 }
