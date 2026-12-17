@@ -189,6 +189,53 @@ body {
   }
 }
 
+/* ---------- Challenge and reviewed sources ---------- */
+
+.challenge-callout {
+  margin: -0.25rem 0 1.4rem;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius);
+  background-color: var(--surface-2);
+  padding: 0.8rem 1rem;
+}
+.challenge-callout a {
+  display: block;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.challenge-shell {
+  padding-top: 1rem;
+  scroll-margin-top: 5rem;
+}
+.lecture-reading {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+.lecture-reading h2 {
+  margin: 0 0 0.5rem;
+}
+.lecture-reading p {
+  color: var(--text-dim);
+}
+.reading-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.reading-list li {
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.reading-refs {
+  margin-right: 0.35rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
 /* ---------- tabs ---------- */
 
 .tabs {

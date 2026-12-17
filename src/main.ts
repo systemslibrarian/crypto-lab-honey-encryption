@@ -13,6 +13,8 @@ import { mountHoney } from './ui/ex3-honey';
 import { mountSearch } from './ui/ex4-search';
 import { mountSmall } from './ui/ex5-small';
 import { mountLimits } from './ui/ex6-limits';
+import { mountHoneyEncryptionChallenge } from './student-challenge';
+import { readingSectionMarkup } from './reading';
 
 const MOUNTS: Record<string, (root: HTMLElement) => void> = {
   ordinary: mountOrdinary,
@@ -70,3 +72,11 @@ function wireTabs(): void {
 
 mountAll();
 wireTabs();
+
+const challenge = document.getElementById('challenge');
+const reading = document.getElementById('lecture-reading');
+if (!challenge || !reading) throw new Error('Challenge and Further reading shells are required.');
+mountHoneyEncryptionChallenge(challenge);
+reading.classList.add('lecture-reading');
+reading.setAttribute('aria-labelledby', 'lecture-reading-title');
+reading.innerHTML = readingSectionMarkup();

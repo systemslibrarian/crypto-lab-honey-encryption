@@ -38,6 +38,11 @@ export default defineConfig({
       testMatch: /claims\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      name: 'challenge',
+      testMatch: /challenge\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: {
     // Build before serving: `vite preview` only serves whatever is already in

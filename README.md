@@ -7,6 +7,12 @@ never rejects, so every wrong password decrypts to a valid-looking card number a
 brute-force search cannot tell when it has won — beside ordinary password-based encryption,
 where it very much can, and the three cases where the protection fails.
 
+The **Challenge** turns the known-plaintext limit into student-written Python. Each trial
+samples a fresh 32-password dictionary secret, disclosed card/ciphertext pair and target
+ciphertext under the same password. The program identifies the one known-card match, spends
+one target decryption, and returns exactly sixteen ASCII card digits. The checker requires
+the hidden card, independently repeats both decryptions and rejects “looks valid” as a win.
+
 **Live demo:** https://systemslibrarian.github.io/crypto-lab-honey-encryption/
 
 ---
@@ -97,6 +103,14 @@ Stated here and on the page:
 6. **Where it stops** — mauling (flip the top bit of `C2`), one known plaintext (the search
    works again), and a typo (a wrong card, with no warning), plus the modelling assumption
    underneath all of it.
+7. **Challenge — recover the target card.** Write `recover(oracle)` in Python, compare the
+   known card with 32 aligned plausible decryptions, choose the shared password and spend
+   the single target decryption. Fresh trials, a measured blind `1/32` baseline, transcripts,
+   solution disclosure, safe share links and an offline standard-library kit make the result
+   reproducible.
+8. **Further reading.** Five reviewed sources cover the original construction, known-message
+   and stronger-security boundary, repeated use, language encoders and empirical password
+   distributions without turning the latter into a honey-encryption theorem.
 
 ## When to Use It
 
@@ -164,14 +178,16 @@ here.
 ## How to Run Locally
 
 ```bash
-npm install
+npm ci
 npm run dev            # http://localhost:5173/crypto-lab-honey-encryption/
 
-npm test               # the unit and correctness suite
+npm test               # unit, Python-kit and 17-mutation Challenge gate
 npm run test:slow      # the tagged rate measurements (several minutes)
 npm run build
 npm run test:a11y      # the WCAG 2.1 A/AA gate, against the production build
-npm run test:claims    # the claims suite, including the negative claim
+npm run test:claims    # retained claims plus the production-browser Challenge
+npm run test:challenge # nine focused Challenge browser checks
+npm run test:python    # five kit tests plus three fresh reference recoveries
 
 node scripts/measure-rates.mjs      # the attacker rates, sharded across cores
 node scripts/mutate.mjs             # the nine mutations, writing the ledger
@@ -194,7 +210,9 @@ node scripts/mutate.mjs             # the nine mutations, writing the ledger
 
 ## Build & Verify
 
-**99 tests** (plus 3 tagged slow measurements, skipped by default), Vitest, all passing.
+**109 fast Vitest checks** (plus 3 tagged slow measurements, skipped by default), **five
+offline-kit tests**, three fresh native-Python reference recoveries, **nine focused
+production-browser Challenge checks**, and the retained browser gates, all passing.
 
 Known-answer tests, all from primary sources:
 
@@ -246,14 +264,20 @@ template's rules: the owning test passed unmutated in the same run, the patch ch
 file, the run served the mutated code (a browser mutation must move the built bundle's hash),
 and a patch that does not compile is `DOES NOT BUILD` and never a kill.
 
+The Tier-A verifier has its own gate: `npm run test:challenge-mutations` changes each of
+**17** contract, schema, oracle and win-condition branches, requires the named focused test
+to fail against a changed production artifact, then restores the exact reviewed source and
+artifact. Machine evidence is [`mutation-evidence-challenge.json`](mutation-evidence-challenge.json).
+
 **Accessibility gate.** `npm run test:a11y` — `@axe-core/playwright` against the production
 build, WCAG 2.1 A/AA, at desktop and 380px, driven through every exhibit and every refusal
 state. Zero violations, zero unexplained `incomplete` results, and the non-text contrast
 baseline is **empty**. The gate found four real defects while being wired, each fixed at the
 source rather than baselined; they are listed in the commit that added it.
 
-**Claims suite.** `npm run test:claims` — 28 tests that check the page tells the truth,
-including the negative claim required by the template:
+**Claims suite.** `npm run test:claims` — 28 retained tests that check the page tells the
+truth plus nine Challenge browser checks, including the negative claim required by the
+template:
 
 > A decryption that looks like a valid card says nothing about whether the password was
 > right: here every one of these passwords produced a valid card, and only one of them is
@@ -268,6 +292,14 @@ page renders reports success and the named property is violated anyway.
   EUROCRYPT 2014 — [IACR ePrint 2014/155](https://eprint.iacr.org/2014/155)
 - J. Jaeger, T. Ristenpart and Q. Tang, *Honey Encryption Beyond Message Recovery Security*,
   EUROCRYPT 2016 — [IACR ePrint 2016/174](https://eprint.iacr.org/2016/174)
+- X. Li, Q. Tang and Z. Zhang, *Fooling an Unbounded Adversary with a Short Key,
+  Repeatedly: The Honey Encryption Perspective*, ITC 2021 —
+  [doi:10.4230/LIPIcs.ITC.2021.23](https://doi.org/10.4230/LIPIcs.ITC.2021.23)
+- M. Beunardeau, H. Ferradi, R. Géraud and D. Naccache, *Honey Encryption for Language*,
+  ACNS 2017 — [doi:10.1007/978-3-319-61273-7_7](https://doi.org/10.1007/978-3-319-61273-7_7)
+- B. Ur et al., *Design and Evaluation of a Data-Driven Password Meter*, CHI 2016 —
+  [doi:10.1145/2891411](https://doi.org/10.1145/2891411). This supplies password-distribution
+  context only, not a honey-encryption security theorem.
 - RFC 8018 (PBKDF2), RFC 7914 §11 (its SHA-256 vectors), RFC 4231 (HMAC vectors),
   FIPS 180-4 (SHA-256), NIST SP 800-38A (CTR) and SP 800-38D (GCM)
 
