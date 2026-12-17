@@ -76,7 +76,17 @@ wireTabs();
 const challenge = document.getElementById('challenge');
 const reading = document.getElementById('lecture-reading');
 if (!challenge || !reading) throw new Error('Challenge and Further reading shells are required.');
-mountHoneyEncryptionChallenge(challenge);
+const challengeRoot = challenge;
+mountHoneyEncryptionChallenge(challengeRoot);
 reading.classList.add('lecture-reading');
 reading.setAttribute('aria-labelledby', 'lecture-reading-title');
 reading.innerHTML = readingSectionMarkup();
+
+function normalizeChallengeHash(): void {
+  if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+  history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  challengeRoot.scrollIntoView({ block: 'start' });
+}
+
+normalizeChallengeHash();
+window.addEventListener('hashchange', normalizeChallengeHash);

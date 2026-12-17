@@ -77,6 +77,14 @@ test.describe('Python Honey Encryption known-plaintext Challenge', () => {
     expect(pyodideRequests).toEqual([]);
   });
 
+  test('canonicalizes both published legacy Challenge anchors', async ({ page }) => {
+    for (const anchor of ['student-adversary', 'attack-challenge']) {
+      await page.goto(`./#${anchor}`);
+      await expect(page).toHaveURL(/#challenge$/);
+      await expect(page.locator('#challenge h2').first()).toHaveText('Challenge');
+    }
+  });
+
   test('recovers every fresh target and keeps the blind control near 1/32', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./#challenge');
