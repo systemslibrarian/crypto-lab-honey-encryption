@@ -45,7 +45,7 @@
     "doi": "10.1145/2976749.2978416",
     "catalogId": "CL12481",
     "checkedUtc": "2026-12-23",
-    "note": "Tells real password vaults from honey-encryption decoys with high accuracy by measuring how their password distributions differ, the attack behind exhibit 6’s warning that a DTE is only as good as the distribution it encodes."
+    "note": "Tells real password vaults from honey-encryption decoys with high accuracy by measuring how their password distributions differ, a concrete case of exhibit 6’s warning that a DTE is only as good as the distribution it encodes."
   },
   {
     "label": "Password-model boundary",
