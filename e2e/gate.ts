@@ -281,7 +281,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(6);
+  // Six exhibit tabs and the Challenge, the seventh tab of the exhibit strip.
+  await expect(page.locator('.tab-btn')).toHaveCount(7);
   await expect(page.locator('h1')).toHaveCount(1);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is
@@ -312,6 +313,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
     await expect(page.locator(`#panel-${id}`)).toBeHidden();
     await expect(page.locator(`#panel-${id}`)).not.toBeEmpty();
   }
+  // The Challenge panel, the seventh tab's, is mounted at load and hidden too.
+  await expect(page.locator('#challenge')).toBeHidden();
+  await expect(page.locator('#challenge')).not.toBeEmpty();
 
   // The [hidden] cascade probe. A class rule setting `display` outranks the UA
   // `[hidden]` rule, so an element can PAINT while the code believes it is
@@ -677,8 +681,9 @@ export async function scan(page: Page, label: string): Promise<void> {
   // The landmark four are still wanted because they are best-practice rather
   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
   // has the shape they catch: a sticky `<header role="banner">` above a
-  // `<div id="app">` holding an `<aside class="cl-hero-why">`, two `<nav>`s
-  // (the shared actions and the tablist wrapper), one `<main>` and a footer.
+  // `<div id="app">` holding an `<aside class="cl-hero-why">`, three `<nav>`s
+  // (the shared actions, the tablist wrapper and Related demos), one `<main>`
+  // and a footer.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([
@@ -758,8 +763,8 @@ async function openTab(page: Page, name: RegExp, panelId: string): Promise<void>
  * Five things shape this drive:
  *
  *  - THE ARRIVAL STATE IS SCANNED FIRST, exactly as a reader gets it: exhibit
- *    1 active with its ciphertext not yet made, five panels hidden, every
- *    disclosure shut.
+ *    1 active with its ciphertext not yet made, the other five panels and the
+ *    Challenge hidden, every disclosure shut.
  *
  *  - EVERY PANEL IS REACHED THROUGH ITS REAL TAB BUTTON, never by stripping
  *    `[hidden]` from script. Force-revealing the panels puts all six on screen
@@ -786,7 +791,7 @@ async function openTab(page: Page, name: RegExp, panelId: string): Promise<void>
 export async function driveAllStates(page: Page, theme: string): Promise<void> {
   const scanAt = (s: string): Promise<void> => scan(page, `${theme} / ${s}`);
 
-  await scanAt('arrival: exhibit 1 active, five panels hidden, disclosures shut');
+  await scanAt('arrival: exhibit 1 active, six panels hidden, disclosures shut');
 
   // ── The shared skip link, focused ───────────────────────────────────────
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur?.());
@@ -1006,4 +1011,11 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // and its focus ring is painted over the region's own border.
   await page.locator('[role="region"][tabindex="0"]').first().focus();
   await scanAt('a scrollable table region focused');
+
+  // ── 7 · Challenge ───────────────────────────────────────────────────────
+  // The Challenge is the last tab of the exhibit strip. Its panel used to sit
+  // on screen at arrival, where every scan above covered it; this scan keeps
+  // that coverage now that it is reached through its tab.
+  await openTab(page, /^Challenge$/, '#challenge');
+  await scanAt('Challenge: its tab selected, the panel as it arrives');
 }

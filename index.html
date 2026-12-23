@@ -185,18 +185,17 @@
         </aside>
       </div>
 
-      <aside class="challenge-callout" aria-label="Challenge entry">
-        <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
-      </aside>
+      <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
 
       <nav class="tabs" aria-label="Exhibits">
-        <div class="tab-list" role="tablist" aria-label="Honey Encryption exhibits">
-          <button class="tab-btn" role="tab" id="tab-ordinary" aria-selected="true" aria-controls="panel-ordinary" data-panel="ordinary">1 · Ordinary Encryption</button>
-          <button class="tab-btn" role="tab" id="tab-encoder" aria-selected="false" aria-controls="panel-encoder" data-panel="encoder" tabindex="-1">2 · The Encoder</button>
-          <button class="tab-btn" role="tab" id="tab-honey" aria-selected="false" aria-controls="panel-honey" data-panel="honey" tabindex="-1">3 · Honey Encryption</button>
-          <button class="tab-btn" role="tab" id="tab-search" aria-selected="false" aria-controls="panel-search" data-panel="search" tabindex="-1">4 · The Search, Again</button>
-          <button class="tab-btn" role="tab" id="tab-small" aria-selected="false" aria-controls="panel-small" data-panel="small" tabindex="-1">5 · A Small Message Space</button>
-          <button class="tab-btn" role="tab" id="tab-limits" aria-selected="false" aria-controls="panel-limits" data-panel="limits" tabindex="-1">6 · Where It Stops</button>
+        <div class="tab-list exhibit-strip" role="tablist" aria-label="Honey Encryption exhibits">
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-ordinary" aria-selected="true" aria-controls="panel-ordinary" data-panel="ordinary"><span class="exhibit-strip-num" aria-hidden="true">01</span> Ordinary Encryption</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-encoder" aria-selected="false" aria-controls="panel-encoder" data-panel="encoder" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> The Encoder</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-honey" aria-selected="false" aria-controls="panel-honey" data-panel="honey" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Honey Encryption</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-search" aria-selected="false" aria-controls="panel-search" data-panel="search" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> The Search, Again</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-small" aria-selected="false" aria-controls="panel-small" data-panel="small" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> A Small Message Space</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-limits" aria-selected="false" aria-controls="panel-limits" data-panel="limits" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> Where It Stops</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-panel="challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</button>
         </div>
       </nav>
 
@@ -209,7 +208,7 @@
         <section id="panel-limits" class="panel" role="tabpanel" aria-labelledby="tab-limits" tabindex="0" hidden></section>
       </main>
 
-      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+      <section id="challenge" class="challenge-shell" role="tabpanel" aria-labelledby="tab-challenge" hidden></section>
       <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">

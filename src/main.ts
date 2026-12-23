@@ -36,8 +36,15 @@ function mountAll(): void {
   }
 }
 
-function wireTabs(): void {
+function wireTabs(): (name: string) => void {
+  // Six exhibit tabs and the Challenge, which is the last tab. Each tab names
+  // its panel in aria-controls; the Challenge panel is #challenge, after <main>.
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
+  const panelOf = (b: HTMLButtonElement): HTMLElement => {
+    const p = document.getElementById(b.getAttribute('aria-controls') ?? '');
+    if (!p) throw new Error(`main: no panel for ${b.id}`);
+    return p;
+  };
 
   function select(name: string): void {
     for (const b of buttons) {
@@ -46,12 +53,18 @@ function wireTabs(): void {
       b.tabIndex = on ? 0 : -1;
       // `hidden` is the only thing that hides a panel. No class sets display
       // on these, so the attribute and the rendering cannot disagree.
-      panelFor(b.dataset.panel!).hidden = !on;
+      panelOf(b).hidden = !on;
     }
   }
 
   for (const b of buttons) {
-    b.addEventListener('click', () => select(b.dataset.panel!));
+    b.addEventListener('click', () => {
+      select(b.dataset.panel!);
+      // A click shows the panel from its top, just under the site header (the
+      // panel's scroll-margin-top). Only on a click: arrow keys keep the
+      // focused tab in view, and the first load does not scroll at all.
+      panelOf(b).scrollIntoView({ block: 'start' });
+    });
     // Arrow-key navigation within the tab list, per the ARIA tabs pattern.
     b.addEventListener('keydown', (ev) => {
       const i = buttons.indexOf(b);
@@ -67,21 +80,31 @@ function wireTabs(): void {
       target.focus();
     });
   }
+  return select;
 }
 
 mountAll();
-wireTabs();
+const selectTab = wireTabs();
 
 const challenge = document.getElementById('challenge');
 if (!challenge) throw new Error('The Challenge shell is required.');
 const challengeRoot = challenge;
 mountHoneyEncryptionChallenge(challengeRoot);
 
-function normalizeChallengeHash(): void {
-  if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
-  history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+// The Challenge is a tab, so every way in selects it first: the callout and
+// any other link to #challenge, the two legacy anchors (rewritten to
+// #challenge), and a shared program's #share= link.
+function openChallengeFromHash(): void {
+  if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  }
+  if (location.hash !== '#challenge' && !location.hash.startsWith('#share=')) return;
+  selectTab('challenge');
   challengeRoot.scrollIntoView({ block: 'start' });
 }
 
-normalizeChallengeHash();
-window.addEventListener('hashchange', normalizeChallengeHash);
+document.addEventListener('click', (ev) => {
+  if (ev.target instanceof Element && ev.target.closest('a[href="#challenge"]')) selectTab('challenge');
+});
+openChallengeFromHash();
+window.addEventListener('hashchange', openChallengeFromHash);
