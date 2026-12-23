@@ -1,0 +1,147 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1007/978-3-642-55220-5_17",
+      "title": "Honey Encryption: Security Beyond the Brute-Force Bound",
+      "authors": [
+        "Ari Juels",
+        "Thomas Ristenpart"
+      ],
+      "year": 2014,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "293-310",
+      "catalogId": "EP2014-0155",
+      "catalogNote": "Title matches Master Catalog row EP2014-0155; first author Ari Juels (catalog: Ari Juels); OpenAlex year 2014 (catalog: 2014).",
+      "abstractNote": "OpenAlex has no abstract for this work; the note keeps to the title and what this page itself builds and cites from the paper.",
+      "citation": "Ari Juels and Thomas Ristenpart, “Honey Encryption: Security Beyond the Brute-Force Bound,” EUROCRYPT 2014, pp. 293–310.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-55220-5_17",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-662-49890-3_29",
+      "title": "Honey Encryption Beyond Message Recovery Security",
+      "authors": [
+        "Joseph Jaeger",
+        "Thomas Ristenpart",
+        "Qiang Tang"
+      ],
+      "year": 2016,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "758-788",
+      "catalogId": "EP2016-0174",
+      "catalogNote": "Title matches Master Catalog row EP2016-0174; first author Joseph Jaeger (catalog: Joseph Jaeger); OpenAlex year 2016 (catalog: 2016).",
+      "abstractNote": "OpenAlex has no abstract for this work; the note keeps to the title and what this page itself builds and cites from the paper.",
+      "citation": "Joseph Jaeger, Thomas Ristenpart and Qiang Tang, “Honey Encryption Beyond Message Recovery Security,” EUROCRYPT 2016, pp. 758–788.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-49890-3_29",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.4230/LIPIcs.ITC.2021.23",
+      "title": "Fooling an Unbounded Adversary with a Short Key, Repeatedly: The Honey Encryption Perspective",
+      "authors": [
+        "Xinze Li",
+        "Qiang Tang",
+        "Zhenfeng Zhang"
+      ],
+      "year": 2021,
+      "venue": "DROPS (Schloss Dagstuhl – Leibniz Center for Informatics)",
+      "publisher": "Schloss Dagstuhl – Leibniz Center for Informatics",
+      "pages": "23:1-23:21",
+      "catalogId": "CL12361",
+      "catalogNote": "Title matches Master Catalog row CL12361; first author Xinze Li (catalog: Xinze Li); OpenAlex year 2021 (catalog: 2021).",
+      "abstractNote": "OpenAlex has an abstract for this work; the note was checked against it.",
+      "citation": "Xinze Li, Qiang Tang and Zhenfeng Zhang, “Fooling an Unbounded Adversary with a Short Key, Repeatedly: The Honey Encryption Perspective,” ITC 2021, article 23.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.4230/LIPIcs.ITC.2021.23",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-319-61273-7_7",
+      "title": "Honey Encryption for Language",
+      "authors": [
+        "Marc Beunardeau",
+        "Houda Ferradi",
+        "Rémi Géraud",
+        "David Naccache"
+      ],
+      "year": 2017,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "127-144",
+      "catalogId": "EP2017-0031",
+      "catalogNote": "Title matches Master Catalog row EP2017-0031; first author Marc Beunardeau (catalog: Marc Beunardeau); OpenAlex year 2017 (catalog: 2017).",
+      "abstractNote": "OpenAlex has no abstract for this work; the note keeps to the title and what this page itself builds and cites from the paper.",
+      "citation": "Marc Beunardeau, Houda Ferradi, Rémi Géraud and David Naccache, “Honey Encryption for Language,” Paradigms in Cryptology – Mycrypt 2016, Springer, 2017, pp. 127–144.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-61273-7_7",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/sp.2015.36",
+      "title": "Cracking-Resistant Password Vaults Using Natural Language Encoders",
+      "authors": [
+        "Rahul Chatterjee",
+        "Joseph Bonneau",
+        "Ari Juels",
+        "Thomas Ristenpart"
+      ],
+      "year": 2015,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "publisher": "IEEE Computer Society",
+      "pages": "481-498",
+      "catalogId": "EP2015-0788",
+      "catalogNote": "Title matches Master Catalog row EP2015-0788; first author Rahul Chatterjee (catalog: Rahul Chatterjee); OpenAlex year 2015 (catalog: 2015).",
+      "abstractNote": "OpenAlex has an abstract for this work; the note was checked against it.",
+      "citation": "Rahul Chatterjee, Joseph Bonneau, Ari Juels and Thomas Ristenpart, “Cracking-Resistant Password Vaults Using Natural Language Encoders,” IEEE Symposium on Security and Privacy 2015, pp. 481–498.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2015.36",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/2976749.2978416",
+      "title": "On the Security of Cracking-Resistant Password Vaults",
+      "authors": [
+        "Maximilian Golla",
+        "Benedict Beuscher",
+        "Markus Dürmuth"
+      ],
+      "year": 2016,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "1230-1241",
+      "catalogId": "CL12481",
+      "catalogNote": "Title matches Master Catalog row CL12481; first author Maximilian Golla (catalog: Maximilian Golla); OpenAlex year 2016 (catalog: 2016).",
+      "abstractNote": "OpenAlex has an abstract for this work; the note was checked against it.",
+      "citation": "Maximilian Golla, Benedict Beuscher and Markus Dürmuth, “On the Security of Cracking-Resistant Password Vaults,” ACM CCS 2016, pp. 1230–1241.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2976749.2978416",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/2891411",
+      "title": "Designing Password Policies for Strength and Usability",
+      "authors": [
+        "Richard Shay",
+        "Saranga Komanduri",
+        "Adam L. Durity",
+        "Phillip Huh",
+        "Michelle L. Mazurek",
+        "Sean M. Segreti",
+        "Blase Ur",
+        "Lujo Bauer",
+        "Nicolas Christin",
+        "Lorrie Faith Cranor"
+      ],
+      "year": 2016,
+      "venue": "ACM Transactions on Information and System Security",
+      "publisher": "Association for Computing Machinery",
+      "pages": "1-34",
+      "catalogId": "CL19293",
+      "catalogNote": "Title matches Master Catalog row CL19293; first author Richard Shay (catalog: Richard Shay); OpenAlex year 2016 (catalog: 2016).",
+      "abstractNote": "OpenAlex has an abstract for this work; the note was checked against it.",
+      "citation": "Richard Shay, Saranga Komanduri, Adam L. Durity, Phillip (Seyoung) Huh, Michelle L. Mazurek, Sean M. Segreti, Blase Ur, Lujo Bauer, Nicolas Christin and Lorrie Faith Cranor, “Designing Password Policies for Strength and Usability,” ACM Transactions on Information and System Security 18, 2016, pp. 1–34.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2891411",
+      "checkedUtc": "2026-12-23"
+    }
+  ]
+}

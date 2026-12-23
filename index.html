@@ -210,15 +210,39 @@
       </main>
 
       <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-      <section id="lecture-reading" aria-label="Further reading"></section>
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Exhibits 2–5 — DTE-then-encrypt.</strong> Ari Juels and Thomas Ristenpart, “Honey Encryption: Security Beyond the Brute-Force Bound,” EUROCRYPT 2014, pp. 293–310. <a href="https://doi.org/10.1007/978-3-642-55220-5_17" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-55220-5_17</a>. Defines DTE-then-encrypt, the wrong-password decoy goal and the distribution assumptions implemented by exhibits 2–5.</li>
+      <li><strong>Exhibit 6 and the Challenge — known-message limit.</strong> Joseph Jaeger, Thomas Ristenpart and Qiang Tang, “Honey Encryption Beyond Message Recovery Security,” EUROCRYPT 2016, pp. 758–788. <a href="https://doi.org/10.1007/978-3-662-49890-3_29" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-49890-3_29</a>. Supplies the stronger security notions and the known-message impossibility boundary demonstrated by exhibit 6 and the Challenge. The Challenge deliberately supplies a known plaintext under the same low-entropy key, restoring the recognition test the paper identifies as an unavoidable limit.</li>
+      <li><strong>Repeated-use boundary.</strong> Xinze Li, Qiang Tang and Zhenfeng Zhang, “Fooling an Unbounded Adversary with a Short Key, Repeatedly: The Honey Encryption Perspective,” ITC 2021, article 23. <a href="https://doi.org/10.4230/LIPIcs.ITC.2021.23" target="_blank" rel="noopener noreferrer">doi:10.4230/LIPIcs.ITC.2021.23</a>. Places repeated use under explicit definitions rather than treating one-ciphertext message-recovery security as automatically reusable.</li>
+      <li><strong>Distribution-model boundary.</strong> Marc Beunardeau, Houda Ferradi, Rémi Géraud and David Naccache, “Honey Encryption for Language,” Paradigms in Cryptology – Mycrypt 2016, Springer, 2017, pp. 127–144. <a href="https://doi.org/10.1007/978-3-319-61273-7_7" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-61273-7_7</a>. Shows that natural-language messages require a distribution-specific encoder; the uniform card encoder here is not a language model.</li>
+      <li><strong>Honey encryption for password vaults.</strong> Rahul Chatterjee, Joseph Bonneau, Ari Juels and Thomas Ristenpart, “Cracking-Resistant Password Vaults Using Natural Language Encoders,” IEEE Symposium on Security and Privacy 2015, pp. 481–498. <a href="https://doi.org/10.1109/sp.2015.36" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2015.36</a>. Builds a password vault that decrypts to plausible decoy passwords under a wrong master password, with encoders built from n-gram models and probabilistic context-free grammars, and shows that an earlier decoy-vault design was weaker than plain password-based encryption; the card encoder here only has to model a uniform account number.</li>
+      <li><strong>Exhibit 6 — decoys from the wrong model.</strong> Maximilian Golla, Benedict Beuscher and Markus Dürmuth, “On the Security of Cracking-Resistant Password Vaults,” ACM CCS 2016, pp. 1230–1241. <a href="https://doi.org/10.1145/2976749.2978416" target="_blank" rel="noopener noreferrer">doi:10.1145/2976749.2978416</a>. Tells real password vaults from honey-encryption decoys with high accuracy by measuring how their password distributions differ, the attack behind exhibit 6’s warning that a DTE is only as good as the distribution it encodes.</li>
+      <li><strong>Password-model boundary.</strong> Richard Shay, Saranga Komanduri, Adam L. Durity, Phillip (Seyoung) Huh, Michelle L. Mazurek, Sean M. Segreti, Blase Ur, Lujo Bauer, Nicolas Christin and Lorrie Faith Cranor, “Designing Password Policies for Strength and Usability,” ACM Transactions on Information and System Security 18, 2016, pp. 1–34. <a href="https://doi.org/10.1145/2891411" target="_blank" rel="noopener noreferrer">doi:10.1145/2891411</a>. Provides empirical password-policy context only; it is not used as a honey-encryption security theorem.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/">Shadow Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kdf-arena/">KDF Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/">Bcrypt Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
       <footer class="scripture-footer">
-        <p class="footer-links">
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/" target="_blank" rel="noopener noreferrer">crypto-lab-shadow-vault</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-kdf-arena/" target="_blank" rel="noopener noreferrer">crypto-lab-kdf-arena</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/" target="_blank" rel="noopener noreferrer">crypto-lab-bcrypt-forge</a>
-        </p>
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>

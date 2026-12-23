@@ -108,9 +108,10 @@ Stated here and on the page:
    the single target decryption. Fresh trials, a measured blind `1/32` baseline, transcripts,
    solution disclosure, safe share links and an offline standard-library kit make the result
    reproducible.
-8. **Further reading.** Five reviewed sources cover the original construction, known-message
-   and stronger-security boundary, repeated use, language encoders and empirical password
-   distributions without turning the latter into a honey-encryption theorem.
+8. **Further reading.** Seven reviewed sources cover the original construction, known-message
+   and stronger-security boundary, repeated use, language and password-vault encoders, the
+   attack that tells real vaults from decoys, and empirical password distributions without
+   turning the latter into a honey-encryption theorem.
 
 ## When to Use It
 
@@ -193,20 +194,37 @@ node scripts/measure-rates.mjs      # the attacker rates, sharded across cores
 node scripts/mutate.mjs             # the nine mutations, writing the ledger
 ```
 
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Exhibits 2–5 — DTE-then-encrypt.** Ari Juels and Thomas Ristenpart, “Honey Encryption: Security Beyond the Brute-Force Bound,” EUROCRYPT 2014, pp. 293–310. [doi:10.1007/978-3-642-55220-5_17](https://doi.org/10.1007/978-3-642-55220-5_17). Defines DTE-then-encrypt, the wrong-password decoy goal and the distribution assumptions implemented by exhibits 2–5.
+- **Exhibit 6 and the Challenge — known-message limit.** Joseph Jaeger, Thomas Ristenpart and Qiang Tang, “Honey Encryption Beyond Message Recovery Security,” EUROCRYPT 2016, pp. 758–788. [doi:10.1007/978-3-662-49890-3_29](https://doi.org/10.1007/978-3-662-49890-3_29). Supplies the stronger security notions and the known-message impossibility boundary demonstrated by exhibit 6 and the Challenge. The Challenge deliberately supplies a known plaintext under the same low-entropy key, restoring the recognition test the paper identifies as an unavoidable limit.
+- **Repeated-use boundary.** Xinze Li, Qiang Tang and Zhenfeng Zhang, “Fooling an Unbounded Adversary with a Short Key, Repeatedly: The Honey Encryption Perspective,” ITC 2021, article 23. [doi:10.4230/LIPIcs.ITC.2021.23](https://doi.org/10.4230/LIPIcs.ITC.2021.23). Places repeated use under explicit definitions rather than treating one-ciphertext message-recovery security as automatically reusable.
+- **Distribution-model boundary.** Marc Beunardeau, Houda Ferradi, Rémi Géraud and David Naccache, “Honey Encryption for Language,” Paradigms in Cryptology – Mycrypt 2016, Springer, 2017, pp. 127–144. [doi:10.1007/978-3-319-61273-7_7](https://doi.org/10.1007/978-3-319-61273-7_7). Shows that natural-language messages require a distribution-specific encoder; the uniform card encoder here is not a language model.
+- **Honey encryption for password vaults.** Rahul Chatterjee, Joseph Bonneau, Ari Juels and Thomas Ristenpart, “Cracking-Resistant Password Vaults Using Natural Language Encoders,” IEEE Symposium on Security and Privacy 2015, pp. 481–498. [doi:10.1109/sp.2015.36](https://doi.org/10.1109/sp.2015.36). Builds a password vault that decrypts to plausible decoy passwords under a wrong master password, with encoders built from n-gram models and probabilistic context-free grammars, and shows that an earlier decoy-vault design was weaker than plain password-based encryption; the card encoder here only has to model a uniform account number.
+- **Exhibit 6 — decoys from the wrong model.** Maximilian Golla, Benedict Beuscher and Markus Dürmuth, “On the Security of Cracking-Resistant Password Vaults,” ACM CCS 2016, pp. 1230–1241. [doi:10.1145/2976749.2978416](https://doi.org/10.1145/2976749.2978416). Tells real password vaults from honey-encryption decoys with high accuracy by measuring how their password distributions differ, the attack behind exhibit 6’s warning that a DTE is only as good as the distribution it encodes.
+- **Password-model boundary.** Richard Shay, Saranga Komanduri, Adam L. Durity, Phillip (Seyoung) Huh, Michelle L. Mazurek, Sean M. Segreti, Blase Ur, Lujo Bauer, Nicolas Christin and Lorrie Faith Cranor, “Designing Password Policies for Strength and Usability,” ACM Transactions on Information and System Security 18, 2016, pp. 1–34. [doi:10.1145/2891411](https://doi.org/10.1145/2891411). Provides empirical password-policy context only; it is not used as a honey-encryption security theorem.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by
+`npm run reading:write`; `docs/doi-verification.json` holds one bibliographic
+record per DOI.
+
 ## Related Demos
 
-- [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) — deniable
-  encryption. Also produces a plausible plaintext under a second passphrase, but for a
-  different purpose and by a different mechanism: there, the owner *chooses* a second real
-  message in advance and the decoy is a message they wrote. Here nobody chooses anything —
-  every wrong password yields a fresh sample from the message distribution, and there is no
-  second plaintext to disclose under coercion.
-- [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) — the other defence
-  against the same attack. A KDF makes each guess expensive; honey encryption makes a
-  correct guess unrecognisable. This lab deliberately turns the first one down to 100
-  iterations so the second is what you are looking at.
-- [bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/) — password
-  hashing and work factors, for the cost side of the same trade.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/)
+- [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/)
+- [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 
@@ -296,8 +314,8 @@ page renders reports success and the named property is violated anyway.
   Repeatedly: The Honey Encryption Perspective*, ITC 2021 —
   [doi:10.4230/LIPIcs.ITC.2021.23](https://doi.org/10.4230/LIPIcs.ITC.2021.23)
 - M. Beunardeau, H. Ferradi, R. Géraud and D. Naccache, *Honey Encryption for Language*,
-  ACNS 2017 — [doi:10.1007/978-3-319-61273-7_7](https://doi.org/10.1007/978-3-319-61273-7_7)
-- B. Ur et al., *Design and Evaluation of a Data-Driven Password Meter*, CHI 2016 —
+  Mycrypt 2016 (Springer, 2017) — [doi:10.1007/978-3-319-61273-7_7](https://doi.org/10.1007/978-3-319-61273-7_7)
+- R. Shay et al., *Designing Password Policies for Strength and Usability*, ACM TISSEC 2016 —
   [doi:10.1145/2891411](https://doi.org/10.1145/2891411). This supplies password-distribution
   context only, not a honey-encryption security theorem.
 - RFC 8018 (PBKDF2), RFC 7914 §11 (its SHA-256 vectors), RFC 4231 (HMAC vectors),

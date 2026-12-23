@@ -1,0 +1,58 @@
+[
+  {
+    "label": "Exhibits 2–5 — DTE-then-encrypt",
+    "citation": "Ari Juels and Thomas Ristenpart, “Honey Encryption: Security Beyond the Brute-Force Bound,” EUROCRYPT 2014, pp. 293–310.",
+    "doi": "10.1007/978-3-642-55220-5_17",
+    "catalogId": "EP2014-0155",
+    "checkedUtc": "2026-12-14",
+    "note": "Defines DTE-then-encrypt, the wrong-password decoy goal and the distribution assumptions implemented by exhibits 2–5."
+  },
+  {
+    "label": "Exhibit 6 and the Challenge — known-message limit",
+    "citation": "Joseph Jaeger, Thomas Ristenpart and Qiang Tang, “Honey Encryption Beyond Message Recovery Security,” EUROCRYPT 2016, pp. 758–788.",
+    "doi": "10.1007/978-3-662-49890-3_29",
+    "catalogId": "EP2016-0174",
+    "checkedUtc": "2026-12-14",
+    "note": "Supplies the stronger security notions and the known-message impossibility boundary demonstrated by exhibit 6 and the Challenge. The Challenge deliberately supplies a known plaintext under the same low-entropy key, restoring the recognition test the paper identifies as an unavoidable limit."
+  },
+  {
+    "label": "Repeated-use boundary",
+    "citation": "Xinze Li, Qiang Tang and Zhenfeng Zhang, “Fooling an Unbounded Adversary with a Short Key, Repeatedly: The Honey Encryption Perspective,” ITC 2021, article 23.",
+    "doi": "10.4230/LIPIcs.ITC.2021.23",
+    "catalogId": "CL12361",
+    "checkedUtc": "2026-12-14",
+    "note": "Places repeated use under explicit definitions rather than treating one-ciphertext message-recovery security as automatically reusable."
+  },
+  {
+    "label": "Distribution-model boundary",
+    "citation": "Marc Beunardeau, Houda Ferradi, Rémi Géraud and David Naccache, “Honey Encryption for Language,” Paradigms in Cryptology – Mycrypt 2016, Springer, 2017, pp. 127–144.",
+    "doi": "10.1007/978-3-319-61273-7_7",
+    "catalogId": "EP2017-0031",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that natural-language messages require a distribution-specific encoder; the uniform card encoder here is not a language model."
+  },
+  {
+    "label": "Honey encryption for password vaults",
+    "citation": "Rahul Chatterjee, Joseph Bonneau, Ari Juels and Thomas Ristenpart, “Cracking-Resistant Password Vaults Using Natural Language Encoders,” IEEE Symposium on Security and Privacy 2015, pp. 481–498.",
+    "doi": "10.1109/sp.2015.36",
+    "catalogId": "EP2015-0788",
+    "checkedUtc": "2026-12-23",
+    "note": "Builds a password vault that decrypts to plausible decoy passwords under a wrong master password, with encoders built from n-gram models and probabilistic context-free grammars, and shows that an earlier decoy-vault design was weaker than plain password-based encryption; the card encoder here only has to model a uniform account number."
+  },
+  {
+    "label": "Exhibit 6 — decoys from the wrong model",
+    "citation": "Maximilian Golla, Benedict Beuscher and Markus Dürmuth, “On the Security of Cracking-Resistant Password Vaults,” ACM CCS 2016, pp. 1230–1241.",
+    "doi": "10.1145/2976749.2978416",
+    "catalogId": "CL12481",
+    "checkedUtc": "2026-12-23",
+    "note": "Tells real password vaults from honey-encryption decoys with high accuracy by measuring how their password distributions differ, the attack behind exhibit 6’s warning that a DTE is only as good as the distribution it encodes."
+  },
+  {
+    "label": "Password-model boundary",
+    "citation": "Richard Shay, Saranga Komanduri, Adam L. Durity, Phillip (Seyoung) Huh, Michelle L. Mazurek, Sean M. Segreti, Blase Ur, Lujo Bauer, Nicolas Christin and Lorrie Faith Cranor, “Designing Password Policies for Strength and Usability,” ACM Transactions on Information and System Security 18, 2016, pp. 1–34.",
+    "doi": "10.1145/2891411",
+    "catalogId": "CL19293",
+    "checkedUtc": "2026-12-23",
+    "note": "Provides empirical password-policy context only; it is not used as a honey-encryption security theorem."
+  }
+]

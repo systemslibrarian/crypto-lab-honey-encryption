@@ -14,7 +14,6 @@ import { mountSearch } from './ui/ex4-search';
 import { mountSmall } from './ui/ex5-small';
 import { mountLimits } from './ui/ex6-limits';
 import { mountHoneyEncryptionChallenge } from './student-challenge';
-import { readingSectionMarkup } from './reading';
 
 const MOUNTS: Record<string, (root: HTMLElement) => void> = {
   ordinary: mountOrdinary,
@@ -74,13 +73,9 @@ mountAll();
 wireTabs();
 
 const challenge = document.getElementById('challenge');
-const reading = document.getElementById('lecture-reading');
-if (!challenge || !reading) throw new Error('Challenge and Further reading shells are required.');
+if (!challenge) throw new Error('The Challenge shell is required.');
 const challengeRoot = challenge;
 mountHoneyEncryptionChallenge(challengeRoot);
-reading.classList.add('lecture-reading');
-reading.setAttribute('aria-labelledby', 'lecture-reading-title');
-reading.innerHTML = readingSectionMarkup();
 
 function normalizeChallengeHash(): void {
   if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
