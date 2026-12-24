@@ -7,6 +7,7 @@ import {
   type WireValue,
 } from 'crypto-lab-hidden-bit/experiments';
 
+import WORDS from '../../python/fixtures/messages.json';
 import { decode, randomBelow } from '../he/dte.js';
 import {
   R_BYTES,
@@ -95,10 +96,10 @@ function parseCard(value: unknown, where: string): Uint8Array {
   const bytes = readBytes(value, where, { exact: CARD_BYTES });
   const card = String.fromCharCode(...bytes);
   if (!/^\d{16}$/.test(card)) {
-    throw new TypeError(`${where} must contain exactly sixteen ASCII decimal digits.`);
+    throw new TypeError(WORDS.errors.answer_digits);
   }
   if (!luhnValid(card)) {
-    throw new TypeError(`${where} must be a Luhn-valid card from the declared message space.`);
+    throw new TypeError(WORDS.errors.answer_luhn);
   }
   return bytes;
 }
@@ -124,8 +125,8 @@ function validateDictionary(value: readonly string[]): string[] {
 }
 
 function independentlyDecrypt(password: string, ciphertext: HeCiphertext): number {
-  // Spell out the public DTE relation rather than trusting the card returned by
-  // the oracle method. This is the checker's independent reproduction.
+  // The checker decrypts again itself instead of trusting the card that the
+  // oracle method returned.
   return Number(decode(hdecSeed(password, ciphertext), ACCOUNT_BASE));
 }
 
@@ -167,6 +168,15 @@ export function evaluateKnownPlaintextRecovery(
       && infoCalls === INFO_BUDGET
       && decryptCalls === DECRYPT_BUDGET,
   };
+}
+
+/** The sentence shown with a result: the first condition that failed, or what was found. */
+export function explainResult(result: KnownPlaintextEvaluation, answer: Uint8Array): string {
+  const { details } = WORDS;
+  if (result.won) return details.won.replace('{card}', String.fromCharCode(...answer));
+  if (result.decryptCalls !== DECRYPT_BUDGET) return details.no_decrypt;
+  if (result.infoCalls !== INFO_BUDGET) return details.no_info;
+  return result.knownPairMatches ? details.wrong_card : details.wrong_password;
 }
 
 function prepareTrial(options: KnownPlaintextOptions): {
@@ -254,8 +264,7 @@ export function createKnownPlaintextChallenge(
     card_bytes: CARD_BYTES,
     dictionary_size: DICTIONARY_SIZE,
     decrypt_budget: DECRYPT_BUDGET,
-    side_information:
-      'The known card and known-ciphertext candidate table were obtained under the same password as the target.',
+    side_information: WORDS.side_information,
   };
 
   return createBudgetedGame<Uint8Array>({
@@ -265,7 +274,7 @@ export function createKnownPlaintextChallenge(
       info: {
         counted: false,
         run(argument: unknown): WireValue {
-          if (!noArgument(argument)) throw new TypeError('Call oracle.info() with no argument.');
+          if (!noArgument(argument)) throw new TypeError(WORDS.errors.info_argument);
           return info as unknown as WireValue;
         },
       },
@@ -273,10 +282,10 @@ export function createKnownPlaintextChallenge(
         counted: true,
         run(argument: unknown): WireValue {
           if (typeof argument !== 'string') {
-            throw new TypeError('oracle.decrypt(password) needs one dictionary password string.');
+            throw new TypeError(WORDS.errors.decrypt_type);
           }
           if (!trial.dictionary.includes(argument)) {
-            throw new Error('oracle.decrypt(password) accepts only a published dictionary candidate.');
+            throw new Error(WORDS.errors.decrypt_outside);
           }
           return cardBytes(Number(hdec(argument, trial.targetCiphertext, ACCOUNT_BASE)));
         },
@@ -296,16 +305,8 @@ export function createKnownPlaintextChallenge(
       );
       return {
         won: result.won,
-        title: result.won ? 'Target card recovered' : 'Recovery rejected',
-        detail: result.won
-          ? `The known pair selected the shared password, and its one target decryption independently reproduced ${String.fromCharCode(...answer)}.`
-          : !result.exactCard
-            ? 'Return the exact sixteen ASCII digits of the target card.'
-            : !result.knownPairMatches
-              ? 'The selected password did not reproduce the disclosed known card.'
-              : !result.targetDecryptsToAnswer
-                ? 'The returned card was not the selected password’s authoritative target decryption.'
-                : `Use exactly ${INFO_BUDGET} info call and ${DECRYPT_BUDGET} target decryption.`,
+        title: result.won ? WORDS.titles.won : WORDS.titles.lost,
+        detail: explainResult(result, answer),
         record: {
           exact_card: result.exactCard,
           known_pair_matched: result.knownPairMatches,

@@ -6,6 +6,18 @@ const SOLUTION = readFileSync(
   new URL('../python/solutions/known_pair.py', import.meta.url),
   'utf8',
 );
+const STARTER = readFileSync(
+  new URL('../python/starters/recover.py', import.meta.url),
+  'utf8',
+);
+const WORDS = JSON.parse(readFileSync(
+  new URL('../python/fixtures/messages.json', import.meta.url),
+  'utf8',
+)) as {
+  errors: Record<string, string>;
+  titles: Record<string, string>;
+  details: Record<string, string>;
+};
 const BLIND = [
   'def recover(oracle) -> bytes:',
   '    info = oracle.info()',
@@ -95,6 +107,57 @@ test.describe('Python Honey Encryption known-plaintext Challenge', () => {
     const blindWins = await runBatch(page, BLIND, 20);
     expect(blindWins).toBeLessThanOrEqual(5);
     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
+  });
+
+  test('runs the starter, names the loss and keeps landmark names apart', async ({ page }) => {
+    await page.goto('./#challenge');
+    await expect(page.locator('#student-code')).toHaveValue(STARTER);
+    await expect(page.locator('#student-contract')).toContainText('How often does a program win');
+    const wins = await runBatch(page, STARTER, 20);
+    expect(wins).toBeLessThanOrEqual(5);
+    await expect(page.locator('#student-output')).toContainText('known card:');
+    await expect(page.locator('#student-output')).toHaveAttribute('aria-label', 'Printed text of the last game');
+
+    // This program always loses: it returns the card it already knows.
+    const known = [
+      'def recover(oracle) -> bytes:',
+      '    info = oracle.info()',
+      '    print(len(info["dictionary"]), "passwords")',
+      '    oracle.decrypt(info["dictionary"][0])',
+      '    return info["known_card"]',
+      '',
+    ].join('\n');
+    expect(await runBatch(page, known, 10)).toBe(0);
+    await expect(page.locator('#student-trial strong')).toHaveText(WORDS.titles.lost!);
+    await expect(page.locator('#student-output')).toContainText('32 passwords');
+    const results = await new AxeBuilder({ page }).include('#challenge').analyze();
+    expect(results.violations).toEqual([]);
+
+    expect(await runBatch(page, SOLUTION, 10)).toBe(10);
+    await expect(page.locator('#student-trial strong')).toHaveText(WORDS.titles.won!);
+    await expect(page.locator('#student-trial')).toContainText('You used the shared password');
+  });
+
+  test('stops the batch at the first broken rule, even when the program catches it', async ({ page }) => {
+    await page.goto('./#challenge');
+    const attack = [
+      '    info = oracle.info()',
+      '    i = info["known_candidates"].index(info["known_card"])',
+      '    return oracle.decrypt(info["dictionary"][i])',
+      '',
+    ].join('\n');
+    await runForError(page, `def recover(oracle) -> bytes:\n    try:\n        oracle.decrypt(5)\n    except Exception:\n        pass\n${attack}`);
+    await expect(page.locator('#student-state')).toContainText(WORDS.errors.decrypt_type!);
+    await expect(page.locator('#student-wins')).toHaveText('0');
+
+    await runForError(page, 'def recover(oracle) -> bytes:\n    return oracle.decrypt("password-0032")\n');
+    await expect(page.locator('#student-state')).toContainText(WORDS.errors.decrypt_outside!);
+
+    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.info()\n    return b"4000001234567890"\n');
+    await expect(page.locator('#student-state')).toContainText(WORDS.errors.answer_luhn!);
+
+    // A bytearray and a list of byte values are bytes for the page, as in the kit.
+    expect(await runBatch(page, `def recover(oracle) -> bytes:\n${attack.replace('return oracle', 'return list(oracle').replace('[i])', '[i]))')}`, 10)).toBe(10);
   });
 
   test('preserves a fresh result on no-op events, retires edits and reruns freshly', async ({ page }) => {

@@ -1,0 +1,28 @@
+{
+  "source": "The words of the known-pair game. src/challenge/known-plaintext-recovery.ts (the page) and python/oracle.py (the kit) both read them from this file. The texts marked shared_ are written by the shared runner on the page (crypto-lab-hidden-bit game-kit.ts); the kit repeats them, and the cases in decisions.json check both sides.",
+  "side_information": "known_candidates[i] is the card that dictionary[i] gives for known_ciphertext. known_card is the real card in known_ciphertext. The target card was encrypted with the same password.",
+  "errors": {
+    "info_argument": "Call oracle.info() with no argument.",
+    "decrypt_type": "oracle.decrypt(password) needs one dictionary password string.",
+    "decrypt_outside": "oracle.decrypt(password) accepts only a published dictionary candidate.",
+    "answer_digits": "recover(oracle) result must contain exactly sixteen ASCII decimal digits.",
+    "answer_luhn": "recover(oracle) result must be a Luhn-valid card: its last digit is not the right check digit.",
+    "shared_answer_type": "recover(oracle) result must be a byte array (Uint8Array or array of numbers 0–255), but it is {type}.",
+    "shared_answer_byte": "recover(oracle) result: byte {index} is not a whole number from 0 to 255.",
+    "shared_answer_length": "Wrong length: recover(oracle) result must be exactly 16 bytes (1 block), but you sent {count}.",
+    "shared_info_limit": "This game allows at most 1 calls to its public helper oracles.",
+    "shared_over_budget": "Over budget: this game allows 1 oracle call, and your program made call number {count} (oracle.decrypt). The game ends as an error, never a win.",
+    "shared_ended": "This game has ended. Start a fresh game."
+  },
+  "titles": {
+    "won": "Target card recovered",
+    "lost": "Target card not recovered"
+  },
+  "details": {
+    "won": "You used the shared password and returned the target card, {card}.",
+    "no_decrypt": "Your program never called oracle.decrypt. Call it once, with the password you chose.",
+    "no_info": "Your program never called oracle.info(). Call it once in every game.",
+    "wrong_password": "Wrong password. The card it gives passes the check digit, but it is not the target card.",
+    "wrong_card": "The password was right, but you returned a different card. Return the 16 bytes that oracle.decrypt gave you."
+  }
+}

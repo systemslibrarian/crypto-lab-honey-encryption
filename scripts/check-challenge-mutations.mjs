@@ -25,6 +25,11 @@ const contractOwner = 'pins one target decryption, a 32-password dictionary and 
 const recoveryOwner = 'accepts the known-plaintext selection and rejects a blind dictionary choice';
 const schemaOwner = 'enforces strict info, dictionary, decrypt and result schemas';
 const evidenceOwner = 'requires exact card equality, the known match and an independent target decryption';
+const fixtureOwner = 'gives the cards of the shared Python fixture for all 32 passwords';
+const infoOwner = 'info() gives the public values and neither the password nor the target card';
+const freshOwner = 'draws every secret of a game fresh from the secure random source';
+const decisionsOwner = 'decides every shared page and kit case with the shared words';
+const explainOwner = 'names the first condition that failed';
 
 const mutations = [
   ['card width reduced', 'export const CARD_BYTES = 16;', 'export const CARD_BYTES = 15;', contractOwner],
@@ -109,6 +114,68 @@ const mutations = [
     ',',
     evidenceOwner,
   ],
+  [
+    'password always the first one',
+    'const trueIndex = options.trueIndex ?? Number(randomBelow(BigInt(dictionary.length)));',
+    'const trueIndex = options.trueIndex ?? 0;',
+    freshOwner,
+  ],
+  [
+    'password drawn with Math.random',
+    'const trueIndex = options.trueIndex ?? Number(randomBelow(BigInt(dictionary.length)));',
+    'const trueIndex = options.trueIndex ?? Math.floor(Math.random() * dictionary.length);',
+    freshOwner,
+  ],
+  [
+    'same target card in every game',
+    'options.targetAccount ?? Number(randomBelow(ACCOUNT_BASE)),',
+    'options.targetAccount ?? 424242424,',
+    freshOwner,
+  ],
+  [
+    'candidates out of step with the dictionary',
+    'known_candidates: trial.knownCandidates.map((candidate) => candidate.slice()),',
+    'known_candidates: trial.knownCandidates.map((candidate) => candidate.slice()).reverse(),',
+    fixtureOwner,
+  ],
+  [
+    'info gives the target card away',
+    'target_ciphertext: wireCiphertext(trial.targetCiphertext),',
+    'target_ciphertext: wireCiphertext(trial.targetCiphertext), ...{ target_card: expectedTargetCard.slice() },',
+    infoOwner,
+  ],
+  [
+    'info argument accepted',
+    'if (!noArgument(argument)) throw',
+    'if (false && !noArgument(argument)) throw',
+    schemaOwner,
+  ],
+  [
+    'password that is not text reaches the dictionary check',
+    "if (typeof argument !== 'string') {",
+    "if (false && typeof argument !== 'string') {",
+    schemaOwner,
+    ['if (!trial.dictionary.includes(argument)) {', 'if (!trial.dictionary.includes(argument as string)) {'],
+    ['hdec(argument, trial.targetCiphertext, ACCOUNT_BASE)', 'hdec(argument as string, trial.targetCiphertext, ACCOUNT_BASE)'],
+  ],
+  [
+    'loss explained as a win',
+    'title: result.won ? WORDS.titles.won : WORDS.titles.lost,',
+    'title: WORDS.titles.won,',
+    decisionsOwner,
+  ],
+  [
+    'wrong password explained as a wrong card',
+    'return result.knownPairMatches ? details.wrong_card : details.wrong_password;',
+    'return result.knownPairMatches ? details.wrong_password : details.wrong_card;',
+    explainOwner,
+  ],
+  [
+    'missing decrypt call not named',
+    'if (result.decryptCalls !== DECRYPT_BUDGET) return details.no_decrypt;',
+    '',
+    explainOwner,
+  ],
 ];
 
 function run(command, args) {
@@ -184,20 +251,30 @@ try {
   evidence.baselinePassed = true;
   evidence.baselineArtifactSha256 = build();
 
-  for (const [name, before, after, owner] of mutations) {
+  for (const [name, before, after, owner, ...typeFixes] of mutations) {
     restore();
     const current = readFileSync(join(temporary, sourceFile), 'utf8');
     if (current.split(before).length !== 2) {
       throw new Error(`${name}: mutation anchor must occur exactly once`);
     }
-    writeFileSync(join(temporary, sourceFile), current.replace(before, after));
+    let mutant = current.replace(before, () => after);
+    // Extra replacements only keep the mutant compiling; each must occur exactly once too.
+    for (const [from, to] of typeFixes) {
+      if (mutant.split(from).length !== 2) {
+        throw new Error(`${name}: type fix anchor must occur exactly once`);
+      }
+      mutant = mutant.replace(from, () => to);
+    }
+    writeFileSync(join(temporary, sourceFile), mutant);
     const mutantArtifactSha256 = build();
     if (mutantArtifactSha256 === evidence.baselineArtifactSha256) {
       throw new Error(`${name}: production artifact did not change`);
     }
     const result = test();
     const output = result.stdout + result.stderr;
-    if (result.status === 0 || !output.includes(owner) || !/AssertionError|expected|Error:/.test(output)) {
+    // The named owner itself must be among the failed tests, not only appear in the output.
+    const ownerFailed = output.split('\n').some((line) => line.includes('FAIL') && line.includes(owner));
+    if (result.status === 0 || !ownerFailed || !/AssertionError|expected|Error:/.test(output)) {
       throw new Error(`${name}: named owner did not kill the mutant\n${output}`);
     }
     evidence.mutations.push({ name, owner, mutantArtifactSha256, killed: true });

@@ -7,11 +7,12 @@ never rejects, so every wrong password decrypts to a valid-looking card number a
 brute-force search cannot tell when it has won — beside ordinary password-based encryption,
 where it very much can, and the three cases where the protection fails.
 
-The **Challenge** turns the known-plaintext limit into student-written Python. Each trial
-samples a fresh 32-password dictionary secret, disclosed card/ciphertext pair and target
-ciphertext under the same password. The program identifies the one known-card match, spends
-one target decryption, and returns exactly sixteen ASCII card digits. The checker requires
-the hidden card, independently repeats both decryptions and rejects “looks valid” as a win.
+The **Challenge** turns the known-plaintext limit into student-written Python. In each game,
+two new cards are encrypted with one password out of a list of 32. The program gets both
+ciphertexts, the first card, and the card that each password gives for the first ciphertext.
+It may decrypt the second ciphertext once, and it must return the second card as sixteen
+digits. The checker compares that card with the real one and decrypts both ciphertexts again
+with the password the program used; a card that only looks valid does not win.
 
 **Live demo:** https://systemslibrarian.github.io/crypto-lab-honey-encryption/
 
@@ -103,11 +104,11 @@ Stated here and on the page:
 6. **Where it stops** — mauling (flip the top bit of `C2`), one known plaintext (the search
    works again), and a typo (a wrong card, with no warning), plus the modelling assumption
    underneath all of it.
-7. **Challenge — recover the target card.** Write `recover(oracle)` in Python, compare the
-   known card with 32 aligned plausible decryptions, choose the shared password and spend
-   the single target decryption. Fresh trials, a measured blind `1/32` baseline, transcripts,
-   solution disclosure, safe share links and an offline standard-library kit make the result
-   reproducible.
+7. **Challenge — recover the target card.** Write `recover(oracle)` in Python: use one
+   known card to find the password among 32, spend the single target decryption on it and
+   return the other card. Picking a password without the known pair wins 1 game in 32; the
+   worked solution wins every game. There is a starter, a worked solution, a record of the
+   last game, share links and an offline kit that needs only Python's standard library.
 8. **Further reading.** Seven reviewed sources cover the original construction, known-message
    and stronger-security boundary, repeated use, language and password-vault encoders, the
    attack that tells real vaults from decoys, and empirical password distributions without
@@ -182,13 +183,13 @@ here.
 npm ci
 npm run dev            # http://localhost:5173/crypto-lab-honey-encryption/
 
-npm test               # unit, Python-kit and 17-mutation Challenge gate
+npm test               # unit, Python-kit and 27-mutation Challenge gate
 npm run test:slow      # the tagged rate measurements (several minutes)
 npm run build
 npm run test:a11y      # the WCAG 2.1 A/AA gate, against the production build
 npm run test:claims    # retained claims plus the production-browser Challenge
-npm run test:challenge # nine focused Challenge browser checks
-npm run test:python    # five kit tests plus three fresh reference recoveries
+npm run test:challenge # twelve focused Challenge browser checks
+npm run test:python    # 22 kit tests plus three fresh games with the solution
 
 node scripts/measure-rates.mjs      # the attacker rates, sharded across cores
 node scripts/mutate.mjs             # the nine mutations, writing the ledger
@@ -228,9 +229,17 @@ record per DOI.
 
 ## Build & Verify
 
-**109 fast Vitest checks** (plus 3 tagged slow measurements, skipped by default), **five
-offline-kit tests**, three fresh native-Python reference recoveries, **nine focused
-production-browser Challenge checks**, and the retained browser gates, all passing.
+**120 fast Vitest checks** (plus 3 tagged slow measurements, skipped by default), **22
+offline-kit tests**, three fresh native-Python games with the worked solution, **twelve
+focused production-browser Challenge checks**, and the retained browser gates, all passing.
+
+**One Challenge, two places.** The page (`src/challenge/`) and the kit (`python/`) use the same
+words from `python/fixtures/messages.json`, and both play the 44 cases in
+`python/fixtures/decisions.json`: which calls and answers win, lose or are refused, and with
+what message. The cards that all 32 passwords give for the fixed game in
+`python/fixtures/known-pair.json` were computed separately with Python's `hashlib`. In the
+kit, the student's program runs in its own Python process, so it cannot read the password or
+the target card out of the game.
 
 Known-answer tests, all from primary sources:
 
@@ -283,7 +292,7 @@ file, the run served the mutated code (a browser mutation must move the built bu
 and a patch that does not compile is `DOES NOT BUILD` and never a kill.
 
 The Tier-A verifier has its own gate: `npm run test:challenge-mutations` changes each of
-**17** contract, schema, oracle and win-condition branches, requires the named focused test
+**27** contract, schema, oracle, fresh-randomness, win-condition and explanation branches, requires the named focused test
 to fail against a changed production artifact, then restores the exact reviewed source and
 artifact. Machine evidence is [`mutation-evidence-challenge.json`](mutation-evidence-challenge.json).
 
@@ -294,7 +303,7 @@ baseline is **empty**. The gate found four real defects while being wired, each 
 source rather than baselined; they are listed in the commit that added it.
 
 **Claims suite.** `npm run test:claims` — 28 retained tests that check the page tells the
-truth plus nine Challenge browser checks, including the negative claim required by the
+truth plus twelve Challenge browser checks, including the negative claim required by the
 template:
 
 > A decryption that looks like a valid card says nothing about whether the password was

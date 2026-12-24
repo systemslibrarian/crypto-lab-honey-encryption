@@ -211,6 +211,15 @@ body {
   padding-top: 1rem;
   scroll-margin-top: 5rem;
 }
+/* The shared panel's headings use the page's own font, not its default serif, and
+   `->` and `==` stay the characters that a student types. */
+#challenge {
+  --student-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
+}
 
 /* ---------- the exhibit strip (the tabs) ---------- */
 
