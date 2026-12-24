@@ -193,12 +193,14 @@ class Programs(unittest.TestCase):
         self.assertIn("has no attribute '__self__'", stopped(program("return oracle.info.__self__")))
 
     def test_game_is_not_in_the_program_process(self) -> None:
+        # Newer Pythons also list their own table of names here ({'_x': '_x', ...}); that is not a game.
         source = program(
             "import gc, sys\n"
             "info = oracle.info()\n"
             "oracle.decrypt(info['dictionary'][0])\n"
             "found = [o for o in gc.get_objects() if type(o).__name__ in ('Game', 'Runner')\n"
-            "         or (isinstance(o, dict) and isinstance(o.get('_true_password'), str))]\n"
+            "         or (isinstance(o, dict) and isinstance(o.get('_true_password'), str)\n"
+            "             and o['_true_password'] != '_true_password')]\n"
             "frame = sys._getframe()\n"
             "while frame:\n"
             "    found += [v for v in frame.f_locals.values() if type(v).__name__ == 'Game']\n"
