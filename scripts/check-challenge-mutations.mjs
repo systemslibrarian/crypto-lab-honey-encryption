@@ -271,7 +271,7 @@ try {
       throw new Error(`${name}: production artifact did not change`);
     }
     const result = test();
-    const output = result.stdout + result.stderr;
+    const output = (result.stdout + result.stderr).replace(/\x1b\[[0-9;]*m/g, '');
     // The named owner itself must be among the failed tests, not only appear in the output.
     const ownerFailed = output.split('\n').some((line) => line.includes('FAIL') && line.includes(owner));
     if (result.status === 0 || !ownerFailed || !/AssertionError|expected|Error:/.test(output)) {
